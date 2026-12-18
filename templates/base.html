@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>{% block title %}Кинотеатр{% endblock %}</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header>
+    <a href="/">Кинотеатр</a>
+    <nav>
+      {% if user %}
+        <span>{{ user.username }}</span>
+        {% if user.role == "admin" %}
+          <a href="/admin/movies">Админка</a>
+        {% endif %}
+        <a href="/logout">Выйти</a>
+      {% else %}
+        <a href="/login">Вход</a>
+        <a href="/register">Регистрация</a>
+      {% endif %}
+    </nav>
+  </header>
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

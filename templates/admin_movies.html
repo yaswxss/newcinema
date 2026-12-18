@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Админка{% endblock %}
+
+{% block content %}
+<h1>Фильмы</h1>
+
+<h3>Добавить фильм</h3>
+<form method="post" action="/admin/movies/create">
+  <input name="name" placeholder="Название" required>
+  <input name="description" placeholder="Описание">
+  <input name="duration_min" type="number" min="1" placeholder="Минут" required>
+  <input name="genre" placeholder="Жанр" required>
+  <button type="submit">Создать</button>
+</form>
+
+<h3>Загрузить CSV</h3>
+<form method="post" action="/admin/upload" enctype="multipart/form-data">
+  <input type="file" name="file" accept=".csv" required>
+  <button type="submit">Загрузить</button>
+</form>
+
+<table>
+  <tr>
+    <th>ID</th>
+    <th>Название</th>
+    <th>Жанр</th>
+    <th>Действия</th>
+  </tr>
+  {% for m in movies %}
+  <tr>
+    <td>{{ m.movie_id }}</td>
+    <td>{{ m.name }}</td>
+    <td>{{ m.genre }}</td>
+    <td>
+      <a href="/admin/movies/{{ m.movie_id }}/edit">Редактировать</a>
+      <form method="post" action="/admin/movies/{{ m.movie_id }}/delete" style="display:inline;">
+        <button type="submit">Удалить</button>
+      </form>
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Редактировать фильм{% endblock %}
+
+{% block content %}
+<h1>Редактировать фильм</h1>
+
+<form method="post" action="/admin/movies/{{ movie.movie_id }}/edit">
+  <input name="name" value="{{ movie.name }}" required>
+  <input name="description" value="{{ movie.description or '' }}">
+  <input name="duration_min" type="number" min="1" value="{{ movie.duration_min }}" required>
+  <input name="genre" value="{{ movie.genre }}" required>
+  <button type="submit">Сохранить</button>
+</form>
+
+<p><a href="/admin/movies">Назад</a></p>
+{% endblock %}

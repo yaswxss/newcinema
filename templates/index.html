@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Афиша{% endblock %}
+
+{% block content %}
+<h1>Фильмы</h1>
+
+<div class="movies">
+  {% for m in movies %}
+    <div class="card">
+      <h3><a href="/movies/{{ m.movie_id }}">{{ m.name }}</a></h3>
+      <p>{{ m.genre }}, {{ m.duration_min }} мин</p>
+      <p>{{ m.description or "" }}</p>
+    </div>
+  {% else %}
+    <p>Фильмов нет.</p>
+  {% endfor %}
+</div>
+{% endblock %}

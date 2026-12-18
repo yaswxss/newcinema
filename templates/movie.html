@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}{{ movie.name }}{% endblock %}
+
+{% block content %}
+<h1>{{ movie.name }}</h1>
+<p>{{ movie.genre }}, {{ movie.duration_min }} мин</p>
+<p>{{ movie.description or "" }}</p>
+
+<h2>Сеансы</h2>
+
+<table>
+  <tr>
+    <th>Время</th>
+    <th>Зал</th>
+    <th>Цена</th>
+    <th>Место</th>
+  </tr>
+  {% for s in sessions %}
+  <tr>
+    <td>{{ s.start_time }}</td>
+    <td>
+      {{ s.hall.name }}<br>
+      <small>Рядов: {{ s.hall.rows_count }}, мест в ряду: {{ s.hall.seats_per_row }}</small>
+    </td>
+    <td>{{ s.price }}</td>
+    <td>
+      <form class="book-form" data-session="{{ s.session_id }}">
+        <input type="number" name="seat_row" placeholder="Ряд"
+               min="1" max="{{ s.hall.rows_count }}" required>
+        <input type="number" name="seat_number" placeholder="Место"
+               min="1" max="{{ s.hall.seats_per_row }}" required>
+        <button type="submit">Забронировать</button>
+      </form>
+      <div id="msg-{{ s.session_id }}"></div>
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+
+<script>
+document.querySelectorAll(".book-form").forEach(function(form) {
+  form.addEventListener("submit", async function(e) {
+    e.preventDefault();
+    var sid = form.dataset.session;
+    var fd = new FormData(form);
+    fd.append("session_id", sid);
+
+    var res = await fetch("/api/book", { method: "POST", body: fd });
+    var data = await res.json();
+    var box = document.getElementById("msg-" + sid);
+
+    if (res.ok) {
+      box.textContent = data.success;
+    } else {
+      box.textContent = data.error;
+    }
+  });
+});
+</script>
+{% endblock %}
